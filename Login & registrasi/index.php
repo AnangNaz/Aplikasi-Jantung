@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heart Condition Data</title>
+    <title>Heart Disease Detection - CF</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,7 +15,7 @@
         }
         .container {
             width: 90%;
-            max-width: 1200px;
+            max-width: 900px;
             background: #ffffff;
             margin: 60px auto;
             border-radius: 12px;
@@ -29,16 +29,14 @@
         }
         form {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
             flex-wrap: wrap;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 20px;
         }
         .input-group {
             display: flex;
             flex-direction: column;
-            width: 18%;
-            min-width: 150px;
+            width: 45%;
         }
         label { font-weight: bold; margin-bottom: 5px; }
         input, select {
@@ -59,22 +57,12 @@
             margin-top: 15px;
         }
         button:hover { background-color: #0056b3; }
-        .result-link {
-            text-align: center;
-            margin-top: 30px;
-        }
-        .result-link a {
-            text-decoration: none;
-            color: #007bff;
-            font-weight: bold;
-        }
-        .result-link a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Heart Condition Data</h2>
-        <form action="hasil.php" method="post">
+        <h2>Heart Disease Detection (Certainty Factor)</h2>
+        <form action="result.php" method="post">
             <div class="input-group">
                 <label>Age</label>
                 <input type="number" name="age" required>
@@ -88,23 +76,19 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>Chest Pain</label>
-                <input type="text" name="chest_pain" required>
+                <label>Chest Pain (1-4)</label>
+                <input type="number" name="chest_pain" min="1" max="4" required>
             </div>
             <div class="input-group">
-                <label>Heart Rate</label>
+                <label>Heart Rate (bpm)</label>
                 <input type="number" name="heart_rate" required>
             </div>
             <div class="input-group">
-                <label>Thalach</label>
+                <label>Thalach (Max Heart Rate Achieved)</label>
                 <input type="number" name="thalach" required>
             </div>
-            <button type="submit">Submit Data</button>
+            <button type="submit">Analyze</button>
         </form>
-
-        <div class="result-link">
-            <a href="hasil.php">Go to Result Page</a>
-        </div>
     </div>
 </body>
 </html>

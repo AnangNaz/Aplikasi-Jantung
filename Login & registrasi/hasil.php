@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 session_start();
 
 // Kalau belum ada array data di session, buat dulu
@@ -125,4 +125,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 </body>
-</html>
+</html> -->
